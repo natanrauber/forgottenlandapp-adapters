@@ -6,7 +6,10 @@ import '../../../../adapters.dart';
 
 class MyDioClient implements IHttpClient {
   MyDioClient({BaseOptions? baseOptions, this.postRequestCallback, this.printResponseData = false}) {
-    _dio = Dio(baseOptions ?? defaultBaseOptions);
+    // Copy the options: Dio keeps the given BaseOptions instance, so handing
+    // it the shared static (or a caller-passed instance reused by another
+    // client) would let one client mutate every other client's options.
+    _dio = Dio((baseOptions ?? defaultBaseOptions).copyWith());
   }
 
   late Dio _dio;
