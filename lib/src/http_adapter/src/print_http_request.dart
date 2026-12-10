@@ -30,8 +30,10 @@ void printRequest(MyHttpResponse response, {bool printResponseData = false}) {
 
 String _getRelativePath(String? path) {
   if (path == null) return 'null';
-  String a = path.split('://').last;
-  String b = a.split('/').first;
+  final String a = path.split('://').last;
+  final String b = a.split('/').first;
   if (b.length <= 9) return a;
-  return a.replaceAll(b, '${b.substring(0, 9)}...');
+  // Truncate only the leading host: replaceAll would also mangle every other
+  // occurrence of the host text inside the path or query.
+  return '${b.substring(0, 9)}...${a.substring(b.length)}';
 }
