@@ -16,6 +16,13 @@ class MyDioClient implements IHttpClient {
   final dynamic Function(MyHttpResponse response)? postRequestCallback;
   final bool printResponseData;
 
+  /// Releases the underlying Dio client (open connections, timers).
+  ///
+  /// The client must not be used after [close] is called.
+  void close() {
+    _dio.close();
+  }
+
   static BaseOptions defaultBaseOptions = BaseOptions(
     headers: <String, dynamic>{'Content-Type': 'application/json'},
     sendTimeout: Duration(seconds: 10),
