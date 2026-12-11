@@ -145,6 +145,12 @@ void main() {
 
     expect(fresh.close, returnsNormally);
   });
+
+  test('close is reachable through the IHttpClient interface', () {
+    final IHttpClient fresh = MyDioClient();
+
+    expect(fresh.close, returnsNormally);
+  });
   test('default-constructed clients do not share mutable BaseOptions', () async {
     final HttpServer ownServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     final List<Map<String, String>> seenHeaders = <Map<String, String>>[];

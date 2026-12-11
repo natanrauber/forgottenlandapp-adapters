@@ -19,6 +19,7 @@ class MyDioClient implements IHttpClient {
   /// Releases the underlying Dio client (open connections, timers).
   ///
   /// The client must not be used after [close] is called.
+  @override
   void close() {
     _dio.close();
   }
