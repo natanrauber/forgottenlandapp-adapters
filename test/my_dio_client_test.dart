@@ -137,7 +137,10 @@ void main() {
     final MyHttpResponse response = await unreachable.get('/ok-map');
 
     expect(response.success, isFalse);
-    expect(response.statusCode, isNull);
+    expect(response.error, isTrue);
+    expect(response.statusCode, 500);
+    expect(response.statusMessage, isNotNull);
+    expect(response.statusMessage, isNotEmpty);
   });
 
   test('close releases the client without throwing', () {

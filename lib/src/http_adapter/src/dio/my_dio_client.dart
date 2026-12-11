@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 
 import '../../../../adapters.dart';
@@ -46,9 +44,14 @@ class MyDioClient implements IHttpClient {
     try {
       response = MyHttpResponse.fromResponse(await request.call());
     } on DioException catch (e) {
-      response = MyHttpResponse.fromResponse(e.response);
-    } on SocketException catch (e) {
-      response = MyHttpResponse(statusCode: 500, statusMessage: e.message);
+      // Dio wraps network-level failures (connection refused, timeout, DNS)
+      // in a DioException with no response. Map those to a concrete 500 with
+      // the exception message instead of a null statusCode/statusMessage;
+      // the old SocketException branch below was unreachable for the same
+      // reason and is removed.
+      response = e.response != null
+          ? MyHttpResponse.fromResponse(e.response)
+          : MyHttpResponse(statusCode: 500, statusMessage: e.message ?? e.toString());
     } catch (e) {
       response = MyHttpResponse(statusCode: 500, statusMessage: e.toString());
     }

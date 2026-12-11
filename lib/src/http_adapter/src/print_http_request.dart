@@ -5,8 +5,10 @@ import '../../../adapters.dart';
 void printRequest(MyHttpResponse response, {bool printResponseData = false}) {
   String method = '${response.requestOptions?.method}';
   String endpoint = _getRelativePath(response.requestOptions?.path);
-  String statusMessage = ': ${response.response?.statusMessage}';
-  if ((response.response?.statusMessage ?? '').isEmpty) statusMessage = '';
+  // Fall back to the response's own statusMessage: network-failure responses
+  // are built without an underlying Dio response, so response.response is null.
+  final String? message = response.statusMessage ?? response.response?.statusMessage;
+  String statusMessage = (message == null || message.isEmpty) ? '' : ': $message';
   String statusCode = '${response.statusCode}';
   String request = '[$statusCode] $method on "$endpoint"$statusMessage';
 
