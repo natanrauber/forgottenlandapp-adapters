@@ -52,4 +52,14 @@ void main() {
     });
     expect(longHost, contains('verylongh.../api/things'));
   });
+
+  test('prints the status code and message of a response without a Dio response', () {
+    final String line = capturePrintedLine(() {
+      printRequest(MyHttpResponse(statusCode: 500, statusMessage: 'Connection refused'));
+    });
+
+    expect(line, contains('[500]'));
+    expect(line, contains(': Connection refused'));
+    expect(line, isNot(contains('[null]')));
+  });
 }
