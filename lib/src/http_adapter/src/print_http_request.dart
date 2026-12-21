@@ -3,8 +3,8 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import '../../../adapters.dart';
 
 void printRequest(MyHttpResponse response, {bool printResponseData = false}) {
-  String method = '${response.requestOptions?.method}';
-  String endpoint = _getRelativePath(response.requestOptions?.path);
+  String method = '${response.method}';
+  String endpoint = _getRelativePath(response.path);
   String statusMessage = ': ${response.response?.statusMessage}';
   if ((response.response?.statusMessage ?? '').isEmpty) statusMessage = '';
   String statusCode = '${response.statusCode}';
