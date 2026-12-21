@@ -52,4 +52,21 @@ void main() {
     });
     expect(longHost, contains('verylongh.../api/things'));
   });
+
+  test('MyHttpResponse exposes plain method/path without RequestOptions', () {
+    final Response<dynamic> raw = Response<dynamic>(
+      requestOptions: RequestOptions(path: 'https://api.example.com/things', method: 'POST'),
+      statusCode: 201,
+      statusMessage: 'Created',
+    );
+    final MyHttpResponse response = MyHttpResponse.fromResponse(raw);
+    expect(response.method, 'POST');
+    expect(response.path, 'https://api.example.com/things');
+
+    // Network-failure shape: no Dio response, method/path passed through.
+    final MyHttpResponse failed = MyHttpResponse.fromResponse(null, method: 'GET', path: '/things');
+    expect(failed.method, 'GET');
+    expect(failed.path, '/things');
+    expect(failed.statusCode, isNull);
+  });
 }

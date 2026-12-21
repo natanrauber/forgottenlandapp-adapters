@@ -46,7 +46,7 @@ class MyDioClient implements IHttpClient {
     try {
       response = MyHttpResponse.fromResponse(await request.call());
     } on DioException catch (e) {
-      response = MyHttpResponse.fromResponse(e.response);
+      response = MyHttpResponse.fromResponse(e.response, method: e.requestOptions.method, path: e.requestOptions.path);
     } on SocketException catch (e) {
       response = MyHttpResponse(statusCode: 500, statusMessage: e.message);
     } catch (e) {
